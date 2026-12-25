@@ -19,7 +19,18 @@ export function getEmailError(value: string, requiredMessage: string, invalidMes
     return requiredMessage;
   }
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+  const atIndex = trimmed.indexOf("@");
+  const dotIndex = trimmed.indexOf(".", atIndex + 1);
+
+  if (
+    trimmed.length > 254 ||
+    atIndex <= 0 ||
+    atIndex !== trimmed.lastIndexOf("@") ||
+    atIndex === trimmed.length - 1 ||
+    dotIndex <= atIndex + 1 ||
+    dotIndex === trimmed.length - 1 ||
+    /\s/.test(trimmed)
+  ) {
     return invalidMessage;
   }
 
